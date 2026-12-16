@@ -45,7 +45,8 @@ order wrong and the apply fails on a missing reference, or worse, succeeds again
    `attribute_group_id`. This is the trap in the whole graph: you cannot create a user alert
    group without first having an attribute alert group, and the error does not say so.
 3. **`site24x7_businesshour`** — depends on nothing; feeds notification profiles and SLA
-   settings as an *optional* input.
+   settings as an *optional* input. **`site24x7_email_template`** likewise depends on nothing
+   and feeds a notification profile's optional `template_id`.
 4. **`site24x7_notification_profile`** — only `profile_name` is required. Its escalation blocks
    reference `user_group_id`, and `business_hours_id` defaults to `"-1"`, meaning *All Hours*.
 5. **`site24x7_monitor_group`**, then **`site24x7_subgroup`**, which requires
@@ -68,6 +69,7 @@ default it — read the resource's `docs/resources/` page before assuming a defa
 | `site24x7_user` | `display_name`, `email_address`, `user_role`, `notification_medium`, `down_notification_medium`, `critical_notification_medium`, `trouble_notification_medium`, `up_notification_medium` |
 | `site24x7_user_group` | `display_name`, `users`, `attribute_group_id` |
 | `site24x7_businesshour` | `display_name`, `time_config` |
+| `site24x7_email_template` | `display_name`, `subject` (`message` is optional) |
 | `site24x7_notification_profile` | `profile_name` |
 | `site24x7_location_profile` | `profile_name`, `primary_location`, `secondary_locations` |
 | `site24x7_threshold_profile` | `profile_name`, `type` |
@@ -182,7 +184,7 @@ production — the provider will forward the call either way.
 
 ## Complete resource and data source map
 
-46 registered resources, 24 registered data sources. `import` means the resource carries a
+48 registered resources, 26 registered data sources. `import` means the resource carries a
 `ResourceImporter`, so `import` blocks and config generation work on it.
 
 | Resource | Import | Matching data source |
@@ -204,6 +206,7 @@ production — the provider will forward the call either way.
 | `site24x7_sla_setting` | yes | `site24x7_sla_setting` |
 | `site24x7_customer` | yes | `site24x7_customer`, `site24x7_msp` |
 | `site24x7_businesshour` | yes | none |
+| `site24x7_email_template` | yes | `site24x7_email_template` (`name_regex`, errors on more than one match) |
 | `site24x7_schedule_maintenance` | yes | `site24x7_schedule_maintenances` — list, filterable by `monitor_id`, `monitor_group_id`, `tag_id`, `maintenance_type`, `maintenance_status`, `name_regex` |
 | `site24x7_schedule_report` | yes | none |
 | all 7 `site24x7_*_integration` | yes | none |

@@ -1,0 +1,5 @@
+{
+  "display_name": "Down_Template",
+  "subject": "$MONITORNAME is $STATUS",
+  "message": "$MONITORNAME is $STATUS from $LOCATIONS"
+}
