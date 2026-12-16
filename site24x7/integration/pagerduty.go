@@ -221,7 +221,12 @@ func resourceDataToPagerDutyIntegration(d *schema.ResourceData) (*api.PagerDutyI
 
 func updatePagerDutyIntegrationResourceData(d *schema.ResourceData, pagerDutyIntegration *api.PagerDutyIntegration) {
 	d.Set("name", pagerDutyIntegration.Name)
-	d.Set("service_key", pagerDutyIntegration.ServiceKey)
+	// GET returns the key as api_key; only overwrite state when the API
+	// actually returned a key, so an omitted/masked key doesn't cause a
+	// perpetual diff.
+	if key := pagerDutyIntegration.Key(); key != "" {
+		d.Set("service_key", key)
+	}
 	d.Set("sender_name", pagerDutyIntegration.SenderName)
 	d.Set("title", pagerDutyIntegration.Title)
 	d.Set("selection_type", pagerDutyIntegration.SelectionType)

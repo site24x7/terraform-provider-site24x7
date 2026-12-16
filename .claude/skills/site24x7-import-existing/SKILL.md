@@ -503,7 +503,7 @@ terraform plan -generate-config-out=generated.tf
 ```
 
 Terraform writes real HCL for every `import` block and tells you exactly what still
-differs. It works for **43 of the 47 resources** — every resource whose Go definition
+differs. It works for **44 of the 48 resources** — every resource whose Go definition
 carries a `ResourceImporter`.
 
 **B. `terraform import` CLI — only for Terraform < 1.5.** Requires an empty
@@ -545,7 +545,7 @@ Import in dependency order, in batches of ~20 so a failure is cheap to diagnose:
 1. `site24x7_tag`, `site24x7_user`, `site24x7_attribute_alert_group`
 2. `site24x7_user_group` — it requires **both** a `users` list and an `attribute_group_id`, so
    it cannot come before step 1
-3. `site24x7_businesshour`, `site24x7_location_profile`, `site24x7_notification_profile`,
+3. `site24x7_businesshour`, `site24x7_email_template`, `site24x7_location_profile`, `site24x7_notification_profile`,
    `site24x7_threshold_profile`, `site24x7_credential_profile`, `site24x7_oauth2_provider`
 4. `site24x7_monitor_group`, then `site24x7_subgroup`
 5. Monitors

@@ -129,7 +129,11 @@ type PagerDutyIntegration struct {
 	ServiceID            string       `json:"service_id,omitempty"`
 	ServiceStatus        int          `json:"service_status,omitempty"`
 	Name                 string       `json:"name"`
-	ServiceKey           string       `json:"api_key"`
+	// ServiceKey is the field name the POST/PUT endpoints require.
+	ServiceKey string `json:"service_key,omitempty"`
+	// APIKey is the field name the GET endpoint returns the key under. It is
+	// read-only: never set it when building a create/update request.
+	APIKey               string       `json:"api_key,omitempty"`
 	SelectionType        ResourceType `json:"selection_type"`
 	SenderName           string       `json:"sender_name"`
 	Title                string       `json:"title"`
@@ -142,6 +146,15 @@ type PagerDutyIntegration struct {
 	Tags                 []string     `json:"tags,omitempty"`
 	Monitors             []string     `json:"monitors,omitempty"`
 	AlertTagIDs          []string     `json:"alert_tags_id,omitempty"`
+}
+
+// Key returns the PagerDuty key from whichever field the API populated:
+// service_key (request shape) or api_key (GET response shape).
+func (pagerDutyIntegration *PagerDutyIntegration) Key() string {
+	if pagerDutyIntegration.ServiceKey != "" {
+		return pagerDutyIntegration.ServiceKey
+	}
+	return pagerDutyIntegration.APIKey
 }
 
 func (pagerDutyIntegration *PagerDutyIntegration) String() string {

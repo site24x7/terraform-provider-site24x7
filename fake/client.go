@@ -57,6 +57,7 @@ type Client struct {
 	FakeDNSServerMonitors             *fake.DNSServerMonitors
 	FakeCredentialProfile             *fake.CredentialProfile
 	FakeBusinesshour                  *fake.BusinessHour
+	FakeEmailTemplates                *fake.EmailTemplates
 	FakeCustomer                      *fake.Customer
 	FakeAWSExternalID                 *fake.AWSExternalID
 	FakeGCPMonitors                   *fake.GCPMonitors
@@ -116,6 +117,7 @@ func NewClient() *Client {
 		FakeMSP:                           &fake.MSP{},
 		FakeCredentialProfile:             &fake.CredentialProfile{},
 		FakeBusinesshour:                  &fake.BusinessHour{},
+		FakeEmailTemplates:                &fake.EmailTemplates{},
 		FakeCustomer:                      &fake.Customer{},
 		FakeAWSExternalID:                 &fake.AWSExternalID{},
 		FakeGCPMonitors:                   &fake.GCPMonitors{},
@@ -346,6 +348,11 @@ func (c *Client) CredentialProfile() common.CredentialProfile {
 // Business hour implements Client.
 func (c *Client) BusinessHour() common.BusinessHourService {
 	return c.FakeBusinesshour
+}
+
+// EmailTemplates implements Client.
+func (c *Client) EmailTemplates() common.EmailTemplates {
+	return c.FakeEmailTemplates
 }
 
 // Customers implements Client.

@@ -125,6 +125,7 @@ type Client interface {
 	DeviceKey() common.DeviceKey
 	CredentialProfile() common.CredentialProfile
 	BusinessHour() common.BusinessHourService
+	EmailTemplates() common.EmailTemplates
 	Customers() msp.Customers
 	OAuth2Provider() common.OAuth2Provider
 	MilestoneMarker() common.MilestoneMarker
@@ -402,6 +403,11 @@ func (c *client) CredentialProfile() common.CredentialProfile {
 }
 func (c *client) BusinessHour() common.BusinessHourService {
 	return common.NewBusinessHour(c.restClient)
+}
+
+// EmailTemplates implements Client.
+func (c *client) EmailTemplates() common.EmailTemplates {
+	return common.NewEmailTemplates(c.restClient)
 }
 func (c *client) Customers() msp.Customers {
 	return msp.NewCustomers(c.restClient)

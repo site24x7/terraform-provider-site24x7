@@ -1,0 +1,10 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "template_id": "726000000002465",
+    "display_name": "Down_Template",
+    "subject": "$MONITORNAME is $STATUS",
+    "message": "$MONITORNAME is $STATUS from $LOCATIONS"
+  }
+}

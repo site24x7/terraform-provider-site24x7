@@ -51,6 +51,7 @@ func TestPagerDuty(t *testing.T) {
 					Name:          "Site24x7-PagerDuty Integration",
 					ServiceID:     "113770000023231022",
 					ServiceStatus: 0,
+					APIKey:        "service_key",
 					SelectionType: 0,
 					SenderName:    "Site24x7",
 					Title:         "$MONITOR_NAME is $STATUS",
